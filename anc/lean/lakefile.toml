@@ -1,0 +1,6 @@
+name = "orthogonal-checkmate"
+version = "0.1.0"
+defaultTargets = ["OrthogonalCheckmate"]
+
+[[lean_lib]]
+name = "OrthogonalCheckmate"

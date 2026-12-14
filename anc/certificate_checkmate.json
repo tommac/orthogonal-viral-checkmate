@@ -1,0 +1,154 @@
+{
+  "interface_counts": {
+    "6ILM_VP1_SPH301": {
+      "res_pairs_4A": 17,
+      "res_pairs_3p8A": 13,
+      "atom_hbonds_3p5A": 1,
+      "salt_bridge_res_pairs_4A": 0
+    },
+    "6ILM_FCGRT_VP123": {
+      "res_pairs_4A": 38,
+      "res_pairs_3p8A": 30,
+      "atom_hbonds_3p5A": 18,
+      "salt_bridge_res_pairs_4A": 1
+    },
+    "6ILM_B2M_FCGRT": {
+      "res_pairs_4A": 58,
+      "res_pairs_3p8A": 51,
+      "atom_hbonds_3p5A": 21,
+      "salt_bridge_res_pairs_4A": 3
+    },
+    "3J8F_CD155_VP123": {
+      "res_pairs_4A": 16,
+      "res_pairs_3p8A": 13,
+      "atom_hbonds_3p5A": 7,
+      "salt_bridge_res_pairs_4A": 1
+    }
+  },
+  "atomic_witnesses": {
+    "6ILM_FcRn_Canyon_and_SPH301": [
+      {
+        "pair": "SPH301.O1 -- VP1_ASN194.OD1",
+        "distance_A": 2.36
+      },
+      {
+        "pair": "FCGRT_ASN149.ND2 -- VP1_SER92.OG",
+        "distance_A": 2.4
+      },
+      {
+        "pair": "FCGRT_GLN144.NE2 -- VP3_GLN238.OE1",
+        "distance_A": 2.66
+      },
+      {
+        "pair": "FCGRT_GLN139.NE2 -- VP1_ASN211.OD1",
+        "distance_A": 2.77
+      },
+      {
+        "pair": "FCGRT_GLN143.NE2 -- VP1_ASP262.OD1",
+        "distance_A": 2.85
+      },
+      {
+        "pair": "FCGRT_ASP145.OD2 -- VP1_GLN99.NE2",
+        "distance_A": 2.87
+      },
+      {
+        "pair": "FCGRT_LYS146.NZ -- VP1_ASP91.OD1 (salt)",
+        "distance_A": 3.28
+      }
+    ],
+    "3J8F_CD155_Monomeric_Canyon": [
+      {
+        "pair": "CD155_SER87.O -- VP1_LYS297.NZ",
+        "distance_A": 2.8
+      },
+      {
+        "pair": "CD155_GLN82.NE2 -- VP3_ASP182.OD1",
+        "distance_A": 2.83
+      },
+      {
+        "pair": "CD155_GLU71.OE2 -- VP1_LEU294.O",
+        "distance_A": 3.09
+      },
+      {
+        "pair": "CD155_GLY73.N -- VP1_SER295.OG",
+        "distance_A": 3.19
+      },
+      {
+        "pair": "CD155_GLU71.OE2 -- VP3_LYS62.NZ (salt)",
+        "distance_A": 3.22
+      },
+      {
+        "pair": "CD155_GLN82.OE1 -- VP3_SER183.OG",
+        "distance_A": 3.26
+      }
+    ]
+  },
+  "pancancer_day45_summary": {
+    "MSS-CRC": {
+      "pd1_only": {
+        "day45_B2M_pos": 868225043,
+        "day45_B2M_null": 125902492,
+        "day45_total": 994127535
+      },
+      "single_fcrn_pd1": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 906639376,
+        "day45_total": 906639376
+      },
+      "single_cd155_pd1": {
+        "day45_B2M_pos": 969008,
+        "day45_B2M_null": 183821,
+        "day45_total": 1152829
+      },
+      "orthogonal_checkmate": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 0,
+        "day45_total": 0
+      }
+    },
+    "PDAC": {
+      "pd1_only": {
+        "day45_B2M_pos": 729774525,
+        "day45_B2M_null": 263001313,
+        "day45_total": 992775838
+      },
+      "single_fcrn_pd1": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 954217932,
+        "day45_total": 954217932
+      },
+      "single_cd155_pd1": {
+        "day45_B2M_pos": 1953341,
+        "day45_B2M_null": 393395,
+        "day45_total": 2346735
+      },
+      "orthogonal_checkmate": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 0,
+        "day45_total": 0
+      }
+    },
+    "GBM": {
+      "pd1_only": {
+        "day45_B2M_pos": 801072710,
+        "day45_B2M_null": 183835061,
+        "day45_total": 984907771
+      },
+      "single_fcrn_pd1": {
+        "day45_B2M_pos": 55702,
+        "day45_B2M_null": 859507597,
+        "day45_total": 859563299
+      },
+      "single_cd155_pd1": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 0,
+        "day45_total": 0
+      },
+      "orthogonal_checkmate": {
+        "day45_B2M_pos": 0,
+        "day45_B2M_null": 0,
+        "day45_total": 0
+      }
+    }
+  }
+}

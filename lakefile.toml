@@ -1,0 +1,7 @@
+name = "orthogonal-checkmate"
+version = "0.1.0"
+srcDir = "anc/lean"
+defaultTargets = ["OrthogonalCheckmate"]
+
+[[lean_lib]]
+name = "OrthogonalCheckmate"

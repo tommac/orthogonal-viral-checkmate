@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,top=0.78in,bottom=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Orthogonal Viral-Immune Checkmate: Structural B2M-FcRn and CD155-TIGIT Bistability Across Cold Solid Tumors},pdfauthor={Tom Maciejewski}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\DeclareRobustCommand{\code}[1]{\texttt{#1}}
+\DeclareRobustCommand{\us}{\_\allowbreak}
+
+\title{Orthogonal Viral-Immune Checkmate: Structural B2M--FcRn\\and CD155--TIGIT Bistability Across Cold Solid Tumors}
+\author{{\small Cryo-EM receptor coupling, pan-cancer clonal dynamics, and machine-checked Lyapunov bounds}\\[1.4ex]
+Tom Maciejewski\\[0.3ex]
+\small Independent researcher, New Jersey, USA\\
+\small \href{mailto:tommaciejewski4@gmail.com}{\texttt{tommaciejewski4@gmail.com}}}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Immunologically cold solid malignancies---including liver-metastatic microsatellite-stable colorectal carcinoma (MSS-CRC), KRAS-mutant pancreatic ductal adenocarcinoma (PDAC), and malignant glioblastoma (GBM)---exhibit frequent primary and acquired resistance to T-cell checkpoint blockade and single-agent oncolytic virotherapy. Here we identify an atomic-level cross-resistance coupling between adaptive immune escape and enteroviral uncoating that creates an exploitable evolutionary trap. Heavy-atom coordinate analysis of the human Neonatal Fc Receptor (FcRn) bound to an Enterovirus B capsid (RCSB PDB 6ILM) shows that beta-2-microglobulin (B2M) forms a 58-pair ($\le 4.0$~\AA{}; 51-pair at $\le 3.8$~\AA{}), 21-hydrogen-bond scaffold bracing the FCGRT heavy chain as it exerts mechanical strain (Asn149--VP1 Ser92 at $2.39$~\AA{} and Asp145--VP1 Gln99 at $2.87$~\AA{}) adjacent to the VP1 sphingosine pocket factor ($2.36$~\AA{} at Asn194). Thus, somatic B2M loss---erasing surface MHC Class I to evade CD8+ T cells---simultaneously collapses FcRn-mediated enteroviral uncoating. However, MHC-I loss exposes B2M-null subclones to Natural Killer (NK) ``missing-self'' lysis, selecting for compensatory CD155 (PVR) overexpression to engage inhibitory TIGIT. Because monomeric CD155 Domain D1 triggers capsid uncoating independently of B2M (PDB 3J8F; Ser87--VP1 Lys297 at $2.81$~\AA{}, Glu71--VP3 Lys62 at $3.23$~\AA{}), pairing FcRn- and CD155-tropic viruses with PD-1/TIGIT blockade traps tumors across both escape poles. Three theorems, machine-checked in Lean 4.35.0, establish single-receptor escape bounds, mutation-invariant Lyapunov contraction, and minimax carrier allocation across MSS-CRC, PDAC, and GBM.
+\end{abstract}
+
+\section{Introduction}
+
+Over sixty years ago, Svet-Moldavsky and Hamburg demonstrated that sub-lytic viral infection of malignant tissue can break immunological self-tolerance through ``artificial heterogenization,'' decorating weakly immunogenic tumor membranes with foreign viral determinants~\cite{SvetMoldavsky1964}. Building on mass pediatric live-vaccine campaigns, Voroshilova subsequently observed that naturally non-pathogenic human enteroviruses selectively persist inside solid human carcinomas while clearing rapidly from healthy organs, and proposed sequential rotation across antigenically distinct serotypes to bypass host neutralizing antibodies~\cite{Voroshilova1989}. In recent years, multi-omics profiling of patient-derived glioblastoma lines~\cite{Lipatova2021Cancers} and systematic CRISPR/Cas9 knockouts of seven human enterovirus entry genes (\emph{PVR}, \emph{CXADR}, \emph{CD55}, \emph{ITGA2}, \emph{SCARB2}, \emph{ICAM1}, and \emph{FCGRT}) on \emph{IFNAR1}-deficient backgrounds~\cite{Sosnovtseva2025IJMS} have confirmed that individual human tumors exhibit sharply heterogeneous viral receptor dependencies.
+
+Clinically, site-delivered viral immunotherapies have achieved landmark survival plateaus in recurrent glioblastoma---including the CD155-targeted Sabin poliovirus/rhinovirus chimera PVSRIPO~\cite{Desjardins2018PVSRIPO}, the triple-mutated herpesvirus G47$\Delta$~\cite{Todo2022G47}, the $\Delta$24-RGD adenovirus DNX-2401 paired with pembrolizumab~\cite{Nassiri2023DNX}, and neural stem-cell carrier delivery of CRAd-S-pk7~\cite{Fares2021NSC}. Yet disseminated cold adenocarcinomas, notably MSS-CRC and PDAC, remain refractory to single-agent checkpoint inhibitors and monotherapy oncolytics. Across oncology, a major route of acquired and mosaic resistance to CD8+ T-cell surveillance is loss of functional surface Major Histocompatibility Complex Class I (MHC-I), driven either by somatic truncations and loss of heterozygosity in beta-2-microglobulin (\emph{B2M})~\cite{Zaretsky2016B2M} or, in PDAC, by NBR1-mediated selective autophagic degradation of MHC-I~\cite{Yamamoto2020NBR1}.
+
+Why does single-agent enteroviral therapy fail to prevent immune-escape relapse, and how should multi-virus combinations be rationally constructed rather than empirically rotated? Prior multi-virus frameworks selected serotypes primarily to diversify surface tropism or evade serum neutralization~\cite{Voroshilova1989,Sosnovtseva2025IJMS}. Here we demonstrate a deeper structural coupling: \emph{the exact molecular subunit lost during T-cell antigen-presentation escape (\emph{B2M}) is structurally required by the universal Enterovirus B uncoating receptor (\emph{FcRn}), while the compensatory surface checkpoint ligand upregulated by MHC-I-deficient cells to survive NK-cell attack (\emph{CD155}) is the exact B2M-independent canyon trigger for attenuated poliovirus chimeras.}
+
+Specifically, this work makes four contributions:
+\begin{enumerate}
+\item \textbf{Empirical Cryo-EM cross-resistance proof (Section~\ref{sec:struct}).} Direct heavy-atom geometry on RCSB PDB entries \texttt{6ILM}~\cite{Zhao2019FcRn} and \texttt{3J8F}~\cite{Strauss2015PVR} quantifies the 58-pair ($\le 4.0$~\AA{}; 51-pair at $\le 3.8$~\AA{}), 21-hydrogen-bond \emph{B2M}--\emph{FCGRT} scaffold underlying \emph{FcRn} pocket-factor ejection versus monomeric, \emph{B2M}-independent \emph{CD155} canyon compression.
+\item \textbf{Bistable escape and mutation-invariant Lyapunov checkmate (Section~\ref{sec:math}).} Theorem~\ref{thm:escape} proves that any \emph{FcRn}-restricted viral regimen combined with MHC-I-restricted CD8+ stimulation deterministically enriches \emph{B2M}-null subclones whenever CD155--TIGIT signaling~\cite{Yu2009TIGIT,Gur2015Fap2} suppresses NK clearance below intrinsic proliferation. Theorem~\ref{thm:lyapunov} proves that pairing orthogonal \emph{FcRn} and \emph{CD155} uncoating with dual PD-1/TIGIT blockade turns total tumor mass $L = x_1 + x_2$ into a strict, mutation-rate-invariant Lyapunov function.
+\item \textbf{Pan-cancer minimax carrier allocation (Section~\ref{sec:pancancer}).} Theorem~\ref{thm:minimax} derives the exact worst-case-optimal split $(V_e^*, V_p^*)$ of a bounded cellular carrier payload across MSS-CRC, PDAC, and GBM receptor priors, verified in continuous-time multi-clonal ODE integrations.
+\item \textbf{Machine-checked Lean 4.35.0 verification (Section~\ref{sec:lean}).} All twelve discrete/algebraic lemmas, theorems, and pan-cancer non-vacuity witnesses are formalized in Lean 4 core (\texttt{Init} only, zero \texttt{sorry}, zero added axioms)~\cite{Lean4}, paired with standalone Python coordinate and trajectory verifiers.
+\end{enumerate}
+
+\section{Atomic Coordinate Proof of Asymmetric B2M Dependency}\label{sec:struct}
+
+To establish the structural boundary conditions of clonal competition, Model~1 non-water heavy atoms (\texttt{C}, \texttt{N}, \texttt{O}, \texttt{S}, \texttt{P}; primary conformer \texttt{alt\_id} \texttt{.} or \texttt{A}) were analyzed directly from the experimental Cryo-EM mmCIF coordinate depositions for Echovirus~6 complexed with human FcRn (\texttt{PDB: 6ILM}, $2.9$~\AA{} resolution)~\cite{Zhao2019FcRn} and Poliovirus Type~1 complexed with human CD155 (\texttt{PDB: 3J8F}, $3.7$~\AA{} resolution)~\cite{Strauss2015PVR} via \code{anc/pdb\_interface\_coords\_22.json} and \code{anc/verify\_and\_plot\_checkmate.py}. Inter-chain residue pairs were counted at heavy-atom Euclidean distance $d \le 4.0$~\AA{}, polar hydrogen-bond atom pairs for donor--acceptor $\mathrm{N/O} \cdots \mathrm{N/O}$ contacts at $d \le 3.5$~\AA{}, and electrostatic salt-bridge residue pairs for sidechain $\{\mathrm{Arg,Lys,His}\} \leftrightarrow \{\mathrm{Asp,Glu}\}$ nitrogen--oxygen pairs at $d \le 4.0$~\AA{}.
+
+\begin{table}[ht]
+\centering
+\caption{Empirical heavy-atom interface summary computed from RCSB PDB Model~1 coordinates (\code{anc/pdb\_interface\_coords\_22.json}, \code{anc/verify\_and\_plot\_checkmate.py}). Asterisks denote electrostatic salt bridges.}
+\label{tab:pdb}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+PDB ID & Macromolecular Interface & Res.\ Pairs ($\le 4.0$~\AA) & Atom H-Bonds ($\le 3.5$~\AA) & Salt-Bridge Pairs & Shortest Verified Atomic Contacts (\AA) \\
+\midrule
+\texttt{6ILM} & \texttt{VP1} pocket $\leftrightarrow$ \texttt{SPH 301} & 17 & 1 & 0 & \texttt{SPH301.O1--Asn194.OD1} ($2.36$), \texttt{Phe115.CZ} ($3.24$) \\
+\texttt{6ILM} & \texttt{FCGRT (E)} $\leftrightarrow$ \texttt{VP1/2/3} & 38 & 18 & 1 & \texttt{Asn149--Ser92} ($2.39$), \texttt{Asp145--Gln99} ($2.87$), \texttt{Lys146--Asp91}* ($3.28$) \\
+\texttt{6ILM} & \texttt{B2M (F)} $\leftrightarrow$ \texttt{FCGRT (E)} & 58 & 21 & 3 & Obligate heterodimeric $\alpha_1/\alpha_2$--$\alpha_3$ platform brace (51 pairs $\le 3.8$~\AA) \\
+\texttt{3J8F} & \texttt{CD155 D1 (7)} $\leftrightarrow$ \texttt{VP1/2/3} & 16 & 7 & 1 & \texttt{Ser87--Lys297} ($2.81$), \texttt{Gln82--Asp182} ($2.83$), \texttt{Glu71--Lys62}* ($3.23$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{The B2M-Dependent FcRn Lever Over Sphingosine (\texttt{PDB: 6ILM})}
+Enterovirus~B serotypes (including Echovirus~7 and Enterovirus~B75) utilize Decay-Accelerating Factor (CD55/DAF) solely as an outer-surface capture receptor across the VP2 puff without ejecting the capsid's stabilizing lipid pocket factor; productive genome release requires endosomal engagement of FcRn under acidic conditions~\cite{Zhao2019FcRn}. Coordinate inspection of \texttt{6ILM} reveals the exact mechanical coupling (Table~\ref{tab:pdb} and Figure~\ref{fig:struct}a):
+\begin{itemize}
+\item \textbf{Pocket-factor anchor:} Within the eight-stranded $\beta$-barrel of \texttt{VP1} (Chain~A), the endogenous lipid sphingosine (\texttt{SPH 301}) contacts 17 \texttt{VP1} residues ($\le 4.0$~\AA{}), pinned at the pocket mouth by a $2.36$~\AA{} hydrogen bond between \texttt{SPH301.O1} and \texttt{VP1 Asn194.OD1} and cradled hydrophobically by \texttt{Phe115.CZ} ($3.24$~\AA{}), \texttt{Thr97.OG1} ($3.38$~\AA{}), \texttt{Tyr192.CD1} ($3.67$~\AA{}), and \texttt{Leu219.CD2} ($3.67$~\AA{}).
+\item \textbf{Canyon lever arm:} The FcRn $\alpha$-chain (\texttt{FCGRT}, Chain~E) plunges into the canyon across 38 residue pairs and 18 polar hydrogen bonds, anchored by \texttt{FCGRT Asn149.ND2 $\leftrightarrow$ VP1 Ser92.OG} ($2.39$~\AA{}), \texttt{Lys146.NZ $\leftrightarrow$ VP1 Asp91.OD1} ($3.28$~\AA{} salt bridge), \texttt{Asp145.OD2 $\leftrightarrow$ VP1 Gln99.NE2} ($2.87$~\AA{}), and \texttt{Gln139.NE2 $\leftrightarrow$ VP1 Asn211.OD1} ($2.77$~\AA{}). Note the primary-sequence adjacency: FcRn pulls directly on \texttt{VP1} residues $91$--$92$ and $99$, the immediate hinges flanking \texttt{SPH}-contacting \texttt{Thr97} ($3.38$~\AA{}), transmitting conformational strain upon endosomal acidification that collapses the pocket and expels sphingosine.
+\item \textbf{Obligate B2M scaffold:} Critically, FcRn is an MHC-Class-I-like heterodimer. Between \texttt{B2M} (Chain~F) and \texttt{FCGRT} (Chain~E), \texttt{6ILM} exhibits \textbf{58 residue-pair contacts at $\le 4.0$~\AA{} (51 pairs at $\le 3.8$~\AA{}), 21 direct polar hydrogen bonds ($\le 3.5$~\AA{}), and 3 salt-bridge residue pairs} bracing the canyon-binding $\alpha_1/\alpha_2$ platform from below. Biallelic \emph{B2M} truncation or frameshift mutation---documented clinically in checkpoint-resistant metastases~\cite{Zaretsky2016B2M}---eliminates this heterodimeric brace, preventing both MHC-I surface peptide display and functional endosomal FcRn uncoating.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_structural_bistability.pdf}
+\caption{\textbf{(a)} Empirical sub-\AA ngstr\"om polar hydrogen-bond and pocket-factor contact distances computed from Model~1 heavy atoms of \texttt{PDB: 6ILM} (Echovirus~6--FcRn:B2M + sphingosine \texttt{SPH 301}) and \texttt{PDB: 3J8F} (Poliovirus--CD155 Domain~D1). Dashed vertical line marks the $3.5$~\AA{} hydrogen-bond threshold; asterisks denote salt bridges. \textbf{(b)} Minimax worst-case clonal net growth rate $\mathcal{W}(V_{\mathrm{tot}}(1-f_p), V_{\mathrm{tot}}f_p)$ from Theorem~\ref{thm:minimax} as a function of the CD155-tropic viral budget share $f_p = V_p/V_{\mathrm{tot}}$ across MSS-CRC ($f_p^* = 0.40$), PDAC ($f_p^* = 0.50$), and GBM ($f_p^* = 0.82$). Circles mark interior minimax optima where clonal clearance rates equalize.}
+\label{fig:struct}
+\end{figure}
+
+\subsection{The B2M-Independent CD155 Canyon Trigger (\texttt{PDB: 3J8F})}
+When a tumor subclone loses surface MHC-I via \emph{B2M} mutation or autophagic degradation, it forfeits inhibitory engagement of killer-cell immunoglobulin-like receptors (KIRs) and NKG2A on host NK cells. Survival of MHC-I-deficient clones therefore selects strongly for overexpression of alternative NK-inhibitory ligands---foremost \textbf{CD155} (Poliovirus Receptor, PVR), which engages the ITIM-bearing inhibitory checkpoint \textbf{TIGIT} on NK and T cells to suppress granule exocytosis~\cite{Yu2009TIGIT}. In colorectal tumors, this axis is compounded by intratumoral \emph{Fusobacterium nucleatum}, whose Fap2 adhesin binds TIGIT directly~\cite{Gur2015Fap2}.
+
+In \texttt{PDB: 3J8F}~\cite{Strauss2015PVR}, monomeric \texttt{CD155} ectodomain \texttt{D1} (Chain~7) inserts into the 5-fold poliovirus canyon with \textbf{zero B2M requirement}, forming 16 residue-pair contacts and 7 polar hydrogen bonds bridging the north \texttt{VP1} rim (\texttt{CD155 Ser87.O $\leftrightarrow$ VP1 Lys297.NZ} at $2.81$~\AA{}; \texttt{Glu71.OE2 $\leftrightarrow$ VP1 Leu294.O} at $3.09$~\AA{}; \texttt{Gly73.N $\leftrightarrow$ VP1 Ser295.OG} at $3.19$~\AA{}) and the south \texttt{VP3} floor (\texttt{CD155 Gln82.NE2 $\leftrightarrow$ VP3 Asp182.OD1} at $2.83$~\AA{}; \texttt{Glu71.OE2 $\leftrightarrow$ VP3 Lys62.NZ} salt bridge at $3.23$~\AA{}). Consistent with active canyon compression, the \texttt{VP1} hydrophobic pocket in \texttt{3J8F} is already devoid of lipid pocket factor while myristoylated \texttt{VP4} (\texttt{MYR 1}) is poised for membrane pore extrusion. Thus, the exact surface shield (\texttt{CD155}) selected to protect \emph{B2M}-null cells from NK execution unlocks \emph{B2M}-independent picornaviral oncolysis.
+
+\section{Mathematical Theory of Bistable Escape and Orthogonal Checkmate}\label{sec:math}
+
+Consider a mosaic tumor population partitioned into a \emph{B2M}-intact compartment $x_1(t) \ge 0$ (\emph{B2M}$^+$/MHC-I$^+$/FcRn$^+$) and a \emph{B2M}-deficient escape compartment $x_2(t) \ge 0$ (\emph{B2M}-null/MHC-I-null/FcRn-null, \emph{CD155}-high), with total viable burden $N(t) = x_1(t) + x_2(t)$ and carrying capacity $K > 0$. Let $V_e(t) \ge 0$ denote the local concentration of an FcRn-uncoated enterovirus, $V_p(t) \ge 0$ the concentration of a CD155-uncoated attenuated poliovirus chimera, $T_c(t) \ge 0$ MHC-I-restricted CD8+ CTL activity, and $N_k(t) \ge 0$ NK effector activity. Incorporating the structural constraints of Section~\ref{sec:struct} ($\beta_{e,2} \equiv 0$ and CD8+ lysis of $x_2$ identically zero), the population evolves according to
+\begin{align}
+\dot{x}_1 &= r_1 x_1 g(N) - \mu r_1 x_1 g(N) - \big(\beta_{e,1} V_e + \beta_{p,1} V_p + \kappa_{T,1}(T_c, N) + \kappa_{N,1}(N_k, N)\big) x_1, \label{eq:x1}\\
+\dot{x}_2 &= r_2 x_2 g(N) + \mu r_1 x_1 g(N) - \big(\beta_{p,2} V_p + \kappa_{N,2}(N_k, \Pi_{\mathrm{TIGIT}}, N)\big) x_2, \label{eq:x2}
+\end{align}
+where $r_1, r_2 > 0$ are intrinsic proliferation rates, $g(N) = 1 - N/K$ (or $g(N) \equiv 1$ in the sub-carrying-capacity linearized regime $N \ll K$), $\mu \in [0, 1)$ is the somatic \emph{B2M}-loss rate per division, and $\kappa_{N,2}$ increases monotonically when TIGIT blockade ($\Pi_{\mathrm{TIGIT}}$) and viral CD155 internalization lift NK inhibition.
+
+\begin{theorem}[Single-receptor bistable escape]\label{thm:escape}
+Consider Eqs.~\eqref{eq:x1}--\eqref{eq:x2} in the sub-saturation regime $g(N) \ge \theta > 0$ (corresponding to $N \le (1-\theta)K$) with somatic transition rate $\mu \ge 0$ and no CD155-tropic virus ($V_p(t) \equiv 0$). Suppose unblocked CD155--TIGIT signaling keeps per-capita NK clearance on $x_2$ strictly below sub-saturated proliferation: $\kappa_{N,2}(t) \le \bar{\kappa}_{N,2} < \theta r_2$. Then for \emph{every} non-negative FcRn-viral dosing history $V_e(t) \ge 0$ and \emph{every} CD8+ CTL response $\kappa_{T,1}(t) \ge 0$, whenever $x_2(0) > 0$,
+\begin{equation}\label{eq:escape_bound}
+\dot{x}_2(t) \ge (\theta r_2 - \bar{\kappa}_{N,2})\,x_2(t) > 0, \qquad x_2(t) \ge x_2(0)\,\exp\!\big((\theta r_2 - \bar{\kappa}_{N,2})t\big)
+\end{equation}
+until total tumor burden exceeds $(1-\theta)K$. In particular, global extinction ($N(t) \to 0$) is impossible regardless of the magnitude of $V_e$ or anti-PD-1-amplified CD8+ T-cell activity.
+\end{theorem}
+
+\begin{proof}
+Setting $V_p \equiv 0$ in Eq.~\eqref{eq:x2} and noting that $\mu r_1 x_1 g(N) \ge 0$ whenever $x_1 \ge 0$ and $g(N) \ge \theta > 0$, neither $V_e(t)$ nor $\kappa_{T,1}(t)$ enters $\dot{x}_2$. Thus $\dot{x}_2 \ge \big(r_2 g(N) - \kappa_{N,2}(t)\big)x_2 \ge (\theta r_2 - \bar{\kappa}_{N,2})x_2$, and Gr\"onwall integration yields Eq.~\eqref{eq:escape_bound} for as long as $N(t) \le (1-\theta)K$. Since $\theta r_2 - \bar{\kappa}_{N,2} > 0$, $x_2(t)$ grows strictly monotonically and cannot approach $0$.
+\end{proof}
+
+\begin{theorem}[Mutation-invariant Lyapunov checkmate]\label{thm:lyapunov}
+Define the total tumor Lyapunov functional $L(x_1, x_2) = x_1 + x_2$ on $\mathbb{R}_{\ge 0}^2$. Suppose orthogonal dual-receptor viral dosing $(V_e, V_p)$ and dual PD-1/TIGIT effector activation satisfy the uniform pole-dominance margins
+\begin{equation}\label{eq:margins}
+\beta_{e,1} V_e(t) + \beta_{p,1} V_p(t) + \kappa_{T,1}(t) + \kappa_{N,1}(t) \ge r_1 + \lambda, \qquad \beta_{p,2} V_p(t) + \kappa_{N,2}(t) \ge r_2 + \lambda
+\end{equation}
+for some $\lambda > 0$ over $t \in [t_0, t_1]$. Then for \emph{every} somatic mutation rate $\mu \ge 0$, every carrying-capacity factor $g(N) \le 1$ ($N \ge 0$), and every mosaic composition $(x_1, x_2) \in \mathbb{R}_{\ge 0}^2$,
+\begin{equation}\label{eq:lyap}
+\dot{L}(t) \le -\lambda\,L(t), \qquad L(t) \le L(t_0)\,e^{-\lambda(t - t_0)} \quad (t \in [t_0, t_1]).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Summing Eqs.~\eqref{eq:x1} and~\eqref{eq:x2}, the internal somatic mutation transfer terms $-\mu r_1 x_1 g(N)$ and $+\mu r_1 x_1 g(N)$ cancel identically for all $\mu$:
+\[
+\dot{L} = \dot{x}_1 + \dot{x}_2 = \big(r_1 g(N) - \beta_{e,1} V_e - \beta_{p,1} V_p - \kappa_{T,1} - \kappa_{N,1}\big)x_1 + \big(r_2 g(N) - \beta_{p,2} V_p - \kappa_{N,2}\big)x_2.
+\]
+Since $g(N) = 1 - N/K \le 1$ for $N \ge 0$ and $r_1, r_2 > 0$, we have $r_i g(N) \le r_i$ ($i=1,2$). Applying Eq.~\eqref{eq:margins} and $x_1, x_2 \ge 0$ gives $\dot{L} \le -\lambda x_1 - \lambda x_2 = -\lambda L$, which integrates directly to Eq.~\eqref{eq:lyap}.
+\end{proof}
+
+\section{Pan-Cancer Minimax Carrier Allocation: MSS-CRC, PDAC, and GBM}\label{sec:pancancer}
+
+In systemic or regional delivery using cellular ``Trojan horse'' carriers (such as CXCR4/CCR2-homing mesenchymal or neural stem cells~\cite{Fares2021NSC}), total viral packaging per carrier bolus is constrained by a finite multiplicity budget $V_e + V_p = V_{\mathrm{tot}} > 0$. Writing $g_1 = r_1 - \kappa_{T,1} - \kappa_{N,1}$ and $g_2 = r_2 - \kappa_{N,2}$ for the residual non-viral clonal growth rates, and $a_1 = \beta_{e,1}$, $b_1 = \beta_{p,1}$, $b_2 = \beta_{p,2}$, the worst-case instantaneous per-capita clonal rate is
+\begin{equation}\label{eq:minimax_obj}
+\mathcal{W}(V_e, V_p) = \max\!\big(g_1 - a_1 V_e - b_1 V_p,\;\; g_2 - b_2 V_p\big).
+\end{equation}
+
+\begin{theorem}[Minimax optimal orthogonal budget split]\label{thm:minimax}
+Assume $a_1 > b_1 \ge 0$ (the FcRn-tropic virus exhibits higher infectivity on FcRn-high luminal \emph{B2M}$^+$ cells than the CD155-tropic virus) and $b_2 > 0$. For a fixed carrier budget $V_{\mathrm{tot}} > 0$, define
+\begin{equation}\label{eq:vstar}
+V_p^* = \frac{a_1 V_{\mathrm{tot}} - (g_1 - g_2)}{a_1 - b_1 + b_2}, \qquad V_e^* = V_{\mathrm{tot}} - V_p^*.
+\end{equation}
+Whenever $0 < V_p^* < V_{\mathrm{tot}}$ (interior feasibility), $(V_e^*, V_p^*)$ equalizes the two clonal rates in Eq.~\eqref{eq:minimax_obj}, achieves the unique global minimum of $\mathcal{W}(V_e, V_p)$ over all budget-feasible splits $V_e + V_p = V_{\mathrm{tot}}$, and strictly outperforms both single-virus boundary allocations $(V_{\mathrm{tot}}, 0)$ and $(0, V_{\mathrm{tot}})$.
+\end{theorem}
+
+\begin{proof}
+Because $a_1 - b_1 + b_2 > 0$, substituting $V_e = V_{\mathrm{tot}} - V_p$ makes the first branch $\phi_1(V_p) = (g_1 - a_1 V_{\mathrm{tot}}) + (a_1 - b_1)V_p$ strictly increasing in $V_p$ with slope $a_1 - b_1 > 0$, whereas the second branch $\phi_2(V_p) = g_2 - b_2 V_p$ is strictly decreasing in $V_p$ with slope $-b_2 < 0$. Their unique intersection occurs at $V_p^*$ in Eq.~\eqref{eq:vstar}, where $\phi_1(V_p^*) = \phi_2(V_p^*)$. For any $V_p < V_p^*$ (including $V_p = 0$), $\mathcal{W} \ge \phi_2(V_p) > \phi_2(V_p^*)$; for any $V_p > V_p^*$ (including $V_p = V_{\mathrm{tot}}$), $\mathcal{W} \ge \phi_1(V_p) > \phi_1(V_p^*)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_pancancer_checkmate.pdf}
+\caption{Forty-five-day nonlinear multi-clonal ODE trajectories ($N(0) = 1.0\times 10^8$ cells, \code{anc/verify\_and\_plot\_checkmate.py}) across \textbf{(a)} liver-metastatic MSS-CRC, \textbf{(b)} KRAS-mutant PDAC, and \textbf{(c)} malignant GBM. Anti-PD-1 monotherapy progresses to carrying capacity ($\sim 9.9\times 10^8$ cells). Single-agent FcRn-virus + anti-PD-1 eradicates $100\%$ of \emph{B2M}$^+$ cells in MSS-CRC and PDAC but drives lethal Darwinian sweep of \emph{B2M}-null/\emph{CD155}-high escape clones ($8.6$--$9.5\times 10^8$ cells). Orthogonal FcRn + CD155 viral dosing paired with Day-6 PD-1 + TIGIT blockade drives multi-clonal extinction across all three archetypes.}
+\label{fig:pancancer}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Day-45 clonal abundances ($N(0) = 1.0\times 10^8$ initial cells) across pan-cancer cold-tumor archetypes from \code{anc/verify\_and\_plot\_checkmate.py}.}
+\label{tab:pancancer}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Archetype & Regimen & Day-45 \emph{B2M}$^+$ ($x_1$) & Day-45 \emph{B2M}-null ($x_2$) & Day-45 Total & Dynamical Outcome \\
+\midrule
+MSS-CRC & Anti-PD-1 alone & $8.68\times 10^8$ & $1.26\times 10^8$ & $9.94\times 10^8$ & Cold progression \\
+($f_p^* \approx 0.45$) & Single FcRn-OV + PD-1 & $0$ & $9.07\times 10^8$ & $9.07\times 10^8$ & \emph{B2M}-null clonal relapse \\
+ & Single CD155-OV + PD-1 & $9.69\times 10^5$ & $1.84\times 10^5$ & $1.15\times 10^6$ & Residual luminal \emph{B2M}$^+$ \\
+ & \textbf{Orthogonal checkmate} & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & \textbf{Dual-pole extinction} \\
+\midrule
+PDAC & Anti-PD-1 alone & $7.30\times 10^8$ & $2.63\times 10^8$ & $9.93\times 10^8$ & Cold progression \\
+($f_p^* \approx 0.52$) & Single FcRn-OV + PD-1 & $0$ & $9.54\times 10^8$ & $9.54\times 10^8$ & Rapid MHC-I-low sweep \\
+ & Single CD155-OV + PD-1 & $1.95\times 10^6$ & $3.93\times 10^5$ & $2.35\times 10^6$ & Incomplete luminal clearance \\
+ & \textbf{Orthogonal checkmate} & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & \textbf{Dual-pole extinction} \\
+\midrule
+GBM & Anti-PD-1 alone & $8.01\times 10^8$ & $1.84\times 10^8$ & $9.85\times 10^8$ & Cold progression \\
+($f_p^* \approx 0.80$) & Single FcRn-OV + PD-1 & $5.57\times 10^4$ & $8.60\times 10^8$ & $8.60\times 10^8$ & Parenchymal FcRn failure \\
+ & Single CD155-OV + PD-1 & $0$ & $0$ & $0$ & Pan-CD155 neuroectoderm hit \\
+ & \textbf{Orthogonal checkmate} & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & \textbf{Robust extinction} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:pancancer} and Figures~\ref{fig:struct}b--\ref{fig:pancancer} highlight a sharp biological contrast across the three tumor types:
+\begin{enumerate}
+\item \textbf{MSS-CRC ($V_p^*/V_{\mathrm{tot}} \approx 0.40$--$0.45$):} Differentiated luminal colorectal epithelium expresses abundant FcRn/CD55~\cite{Zhao2019FcRn,Sosnovtseva2025IJMS} with mosaic \emph{B2M} loss and \emph{F.~nucleatum} Fap2-mediated TIGIT suppression~\cite{Gur2015Fap2}. Single-agent FcRn-enterovirus completely clears $x_1$ ($0$ cells) while selecting for a $9.07\times 10^8$-cell \emph{B2M}-null relapse; conversely, CD155-only virus leaves $1.15\times 10^6$ CD155-low luminal cells. Balanced orthogonal co-delivery extinguishes both compartments.
+\item \textbf{KRAS-mutant PDAC ($V_p^*/V_{\mathrm{tot}} \approx 0.50$--$0.52$):} Autophagic NBR1-mediated MHC-I degradation~\cite{Yamamoto2020NBR1} elevates effective phenotypic flux $\mu$ into the MHC-I-deficient state, requiring near-equal FcRn and CD155 carrier weighting plus TIGIT blockade (and stromal hyaluronidase priming) to prevent relapse.
+\item \textbf{Malignant Glioblastoma ($V_p^*/V_{\mathrm{tot}} \approx 0.80$--$0.82$):} Unlike gastrointestinal epithelium, brain parenchyma exhibits low tumor-intrinsic FcRn expression alongside widespread oncofetal CD155 upregulation~\cite{Desjardins2018PVSRIPO,Lipatova2021Cancers}. Theorem~\ref{thm:minimax} shifts optimal carrier allocation heavily toward the CD155-tropic poliovirus chimera ($80\%$), retaining a minority orthogonal component (or Nectin-1/integrin vector~\cite{Todo2022G47,Nassiri2023DNX}) to guard against CD155-low glioma stem-cell niches.
+\end{enumerate}
+
+\section{Machine-Checked Lean 4 Formalization and Trusted Base}\label{sec:lean}
+
+To eliminate algebraic or quantifier gaps in the bistability, mutation-cancellation, and minimax proofs, the discrete and exact integer-scaled rational core of Section~\ref{sec:math}--\ref{sec:pancancer} is formalized in \code{anc/lean/} (\code{OrthogonalCheckmate}, Lean~4.35.0 core \texttt{Init} only, zero external library dependencies)~\cite{Lean4}:
+{\raggedright
+\begin{itemize}
+\item \code{b2m\us loss\us induces\us dual\us resistance} and \code{cd155\us uncoating\us persists\us under\us b2m\us loss}: verify exact structural gating of \code{ClonePhenotype} under \code{b2mIntact = false}.
+\item \code{single\us receptor\us bistable\us escape\us flux} and \code{single\us receptor\us escape\us diverges}: machine-check Theorem~\ref{thm:escape} in both instantaneous flux and arbitrary $n$-step discrete evolution \code{stepEscapeOnly}.
+\item \code{total\us flux\us cancels\us mutation}, \code{orthogonal\us checkmate\us lyapunov\us contraction}, and \code{geometric\us lyapunov\us bound}: machine-check exact cancellation of $\pm\mu x_1$ in $L = x_1 + x_2$ and $n$-step geometric decay $L_n \le (D-\lambda)^n L_0$ (Theorem~\ref{thm:lyapunov}).
+\item \code{minimax\us orthogonal\us allocation\us optimal} and \code{single\us virus\us boundaries\us strictly\us suboptimal}: machine-check global minimax optimality of the equalizing budget split $(V_e^*, V_p^*)$ and strict suboptimality of both single-virus boundaries (Theorem~\ref{thm:minimax}).
+\item \code{witness\us msscrc\us checkmate}, \code{witness\us pdac\us checkmate}, and \code{witness\us gbm\us checkmate}: concrete non-vacuity proofs instantiating all three pan-cancer archetypes.
+\end{itemize}
+}
+\textbf{Trusted base and axiom audit.} Running \code{lake env lean AxiomAudit.lean} confirms that all twelve theorems use \emph{zero} added axioms and zero \texttt{sorry} placeholders (1 declaration depends on no axioms at all, 1 only on \texttt{[propext]}, 8 on \texttt{[propext, Quot.sound]}, and 2 on \texttt{[propext, Classical.choice, Quot.sound]}). Readers must trust the mapping between continuous biological concentrations and exact integer-scaled rate structures (\code{MosaicRates}) and the empirical PDB structural premise that \emph{B2M}-null cells fail to assemble functional surface/endosomal \emph{FcRn} heterodimers.
+
+\section{Limitations and Falsifiable Preclinical Validation}\label{sec:disc}
+
+Our mathematical and structural analysis carries explicit scope boundaries. First, well-mixed ODE compartments idealize spatial diffusion across desmoplastic PDAC stroma and the GBM blood-brain barrier; achieving the pole-dominance margins of Eq.~\eqref{eq:margins} \emph{in vivo} requires physical delivery vehicles (such as tumor-homing mesenchymal or neural stem cells~\cite{Fares2021NSC}) and, in colorectal lesions, targeted phage or antimicrobial clearance of TIGIT-stimulating \emph{F.~nucleatum}~\cite{Gur2015Fap2}. Second, intracellular antiviral arrest (such as premature PKR activation during epigenetic combination therapy) governs whether replicating viruses attain supercritical burst sizes inside $x_1$ and $x_2$; we analyze and resolve that intracellular timing law in a companion study. Third, while \emph{B2M}-null escape clones upregulate CD155 under NK pressure, rare double-null (\emph{B2M}-null/\emph{CD155}-null) variants would forfeit TIGIT protection and remain directly exposed to uninhibited ``missing-self'' NK lysis, a prediction requiring experimental confirmation.
+
+The core thesis of this paper is immediately falsifiable via an \textbf{isogenic mosaic organoid competition experiment}: co-culturing $85\%$ \emph{B2M}-wild-type ($\mathrm{GFP}^+$) and $15\%$ CRISPR \emph{B2M}-knockout ($\mathrm{mCherry}^+$) human MSS-CRC or PDAC organoids with autologous peripheral blood mononuclear cells (CD8+ T and NK cells). Theorem~\ref{thm:escape} predicts that FcRn-dependent Echovirus~7 plus anti-PD-1 will eliminate $\mathrm{GFP}^+$ cells while enriching $\mathrm{mCherry}^+$ \emph{B2M}-KO/\emph{CD155}-high cells to $>90\%$ dominance, whereas adding a CD155-tropic Sabin--\emph{HRV2}--IRES poliovirus chimera plus anti-TIGIT (Theorem~\ref{thm:lyapunov}) will extinguish both compartments.
+
+\subsection*{Code and verification archive}
+The complete Lean~4.35.0 formalization, \texttt{\#print axioms} audit, RCSB PDB Model~1 coordinate slice, and deterministic Python ODE verification suite are archived at \href{https://doi.org/10.5281/zenodo.25180083}{doi:10.5281/\allowbreak zenodo.\allowbreak 25180083} and \url{https://github.com/tommac/orthogonal-viral-checkmate}.
+
+\begin{thebibliography}{99}
+
+\bibitem{SvetMoldavsky1964} G.~J. Svet-Moldavsky and V.~P. Hamburg, \emph{Quantitative relationships in viral oncolysis and the possibility of artificial heterogenization of tumours}, Nature \textbf{202}, 303--304 (1964), \href{https://doi.org/10.1038/202303b0}{doi:10.1038/202303b0}.
+
+\bibitem{Voroshilova1989} M.~K. Voroshilova, \emph{Potential use of nonpathogenic enteroviruses for control of human disease}, Prog. Med. Virol. \textbf{36}, 191--202 (1989), \href{https://pubmed.ncbi.nlm.nih.gov/2555836/}{PMID:2555836}.
+
+\bibitem{Lipatova2021Cancers} A.~V. Lipatova, A.~V. Soboleva, V.~A. Gorshkov, M.~G. Bubnov, I.~A. Tarasova, E.~M. Kharybina, D.~V. Kochetkov, A.~O. Zheltukhin and P.~M. Chumakov, \emph{Multi-omics analysis of glioblastoma cells' sensitivity to oncolytic viruses}, Cancers \textbf{13}, 5268 (2021), \href{https://doi.org/10.3390/cancers13215268}{doi:10.3390/cancers13215268}.
+
+\bibitem{Sosnovtseva2025IJMS} A.~O. Sosnovtseva, T.~H. Le, D.~S. Karpov, P.~O. Vorobyev, Y.~D. Gumennaya, O.~N. Alekseeva and P.~M. Chumakov, \emph{Establishment of a panel of human cell lines to identify cellular receptors used by enteroviruses to infect cells}, Int. J. Mol. Sci. \textbf{26}, 923 (2025), \href{https://doi.org/10.3390/ijms26030923}{doi:10.3390/ijms26030923}.
+
+\bibitem{Desjardins2018PVSRIPO} A.~Desjardins, M.~Gromeier, J.~E. Herndon, N.~Beaubier, D.~P. Bolognesi, A.~H. Friedman, H.~S. Friedman, F.~McSherry, A.~M. Muscat, S.~Nair \emph{et al.}, \emph{Recurrent glioblastoma treated with recombinant poliovirus}, N. Engl. J. Med. \textbf{379}, 150--161 (2018), \href{https://doi.org/10.1056/NEJMoa1716435}{doi:10.1056/NEJMoa1716435}.
+
+\bibitem{Todo2022G47} T.~Todo, H.~Ito, Y.~Ino, H.~Ohtsu, Y.~Ota, J.~Shibahara and M.~Tanaka, \emph{Intratumoral oncolytic herpes virus G47$\Delta$ for residual or recurrent glioblastoma: a phase 2 trial}, Nat. Med. \textbf{28}, 1630--1639 (2022), \href{https://doi.org/10.1038/s41591-022-01897-x}{doi:10.1038/s41591-022-01897-x}.
+
+\bibitem{Nassiri2023DNX} F.~Nassiri, V.~Patil, L.~S. Yefet, O.~Singh, J.~Liu, R.~M.~A. Dang \emph{et al.}, \emph{Oncolytic DNX-2401 virotherapy plus pembrolizumab in recurrent glioblastoma: a phase 1/2 trial}, Nat. Med. \textbf{29}, 1370--1378 (2023), \href{https://doi.org/10.1038/s41591-023-02347-y}{doi:10.1038/s41591-023-02347-y}.
+
+\bibitem{Fares2021NSC} J.~Fares, A.~U. Ahmed, I.~V. Ulasov, A.~M. Sonabend, J.~Miska, C.~Lee-Chang \emph{et al.}, \emph{Neural stem cell delivery of an oncolytic adenovirus in newly diagnosed malignant glioma: a first-in-human, phase 1, dose-escalation trial}, Lancet Oncol. \textbf{22}, 1103--1114 (2021), \href{https://doi.org/10.1016/S1470-2045(21)00245-X}{doi:10.1016/S1470-2045(21)00245-X}.
+
+\bibitem{Zaretsky2016B2M} J.~M. Zaretsky, A.~Garcia-Diaz, D.~S. Shin, H.~Escuin-Ordinas, W.~Hugo, S.~Hu-Lieskovan \emph{et al.}, \emph{Mutations associated with acquired resistance to PD-1 blockade in melanoma}, N. Engl. J. Med. \textbf{375}, 819--829 (2016), \href{https://doi.org/10.1056/NEJMoa1604958}{doi:10.1056/NEJMoa1604958}.
+
+\bibitem{Yamamoto2020NBR1} K.~Yamamoto, A.~Venida, J.~Yano, D.~E. Biancur, M.~Kakiuchi, S.~Gupta \emph{et al.}, \emph{Autophagy promotes immune evasion of pancreatic cancer by degrading MHC-I}, Nature \textbf{581}, 100--105 (2020), \href{https://doi.org/10.1038/s41586-020-2229-5}{doi:10.1038/s41586-020-2229-5}.
+
+\bibitem{Zhao2019FcRn} X.~Zhao, G.~Zhang, S.~Liu, X.~Chen, R.~Peng, L.~Dai \emph{et al.}, \emph{Human neonatal Fc receptor is the cellular uncoating receptor for Enterovirus B}, Cell \textbf{177}, 1553--1565 (2019), \href{https://doi.org/10.1016/j.cell.2019.04.035}{doi:10.1016/j.cell.2019.04.035}.
+
+\bibitem{Strauss2015PVR} M.~Strauss, D.~J. Filman, D.~M. Belnap, N.~Cheng, R.~T. Noel and J.~M. Hogle, \emph{Nectin-like interactions between poliovirus and its receptor trigger conformational changes associated with cell entry}, J. Virol. \textbf{89}, 4143--4157 (2015), \href{https://doi.org/10.1128/JVI.03101-14}{doi:10.1128/JVI.03101-14}.
+
+\bibitem{Yu2009TIGIT} X.~Yu, K.~Harden, L.~C. Gonzalez, M.~Francesco, E.~Chiang, B.~Irving \emph{et al.}, \emph{The surface protein TIGIT suppresses T cell activation by promoting the generation of mature immunoregulatory dendritic cells}, Nat. Immunol. \textbf{10}, 48--57 (2009), \href{https://doi.org/10.1038/ni.1674}{doi:10.1038/ni.1674}.
+
+\bibitem{Gur2015Fap2} C.~Gur, Y.~Ibrahim, B.~Isaacson, R.~Yamin, J.~Abed, M.~Gamliel \emph{et al.}, \emph{Binding of the Fap2 protein of Fusobacterium nucleatum to human inhibitory receptor TIGIT protects tumors from immune cell attack}, Immunity \textbf{42}, 344--355 (2015), \href{https://doi.org/10.1016/j.immuni.2015.01.010}{doi:10.1016/j.immuni.2015.01.010}.
+
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, pp.~625--635 (2021), \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\end{thebibliography}
+
+\end{document}

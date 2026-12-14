@@ -1,0 +1,12 @@
+'OrthogonalCheckmate.b2m_loss_induces_dual_resistance' depends on axioms: [propext]
+'OrthogonalCheckmate.cd155_uncoating_persists_under_b2m_loss' does not depend on any axioms
+'OrthogonalCheckmate.single_receptor_bistable_escape_flux' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.single_receptor_escape_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCheckmate.total_flux_cancels_mutation' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.orthogonal_checkmate_lyapunov_contraction' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.geometric_lyapunov_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCheckmate.minimax_orthogonal_allocation_optimal' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.single_virus_boundaries_strictly_suboptimal' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.witness_msscrc_checkmate' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.witness_pdac_checkmate' depends on axioms: [propext, Quot.sound]
+'OrthogonalCheckmate.witness_gbm_checkmate' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Orthogonal Viral-Immune Checkmate: Structural B2M–FcRn and CD155–TIGIT Bistability Across Cold Solid Tumors"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/orthogonal-viral-checkmate"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.25180083"
+keywords:
+  - "oncolytic virotherapy"
+  - "beta-2-microglobulin"
+  - "neonatal Fc receptor"
+  - "CD155"
+  - "TIGIT"
+  - "clonal escape"
+  - "Lyapunov stability"
+  - "Lean 4"
+  - "formal verification"
+preferred-citation:
+  type: generic
+  title: "Orthogonal Viral-Immune Checkmate: Structural B2M–FcRn and CD155–TIGIT Bistability Across Cold Solid Tumors"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.25180083"

@@ -1,0 +1,23 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build OrthogonalCheckmate (root and anc/lean) and audit axioms
+        run: |
+          lake build
+          lake env lean anc/lean/AxiomAudit.lean | tee axioms.txt
+          ! grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.txt
+      - name: Run PDB heavy-atom coordinate and pan-cancer ODE verifier
+        run: python3 anc/verify_and_plot_checkmate.py
