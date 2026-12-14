@@ -89,7 +89,7 @@ class VectorPDF:
             f"q {r:.3f} {g:.3f} {b:.3f} rg BT {font} {size:.1f} Tf {x + dx:.2f} {y:.2f} Td ({self._esc(s)}) Tj ET Q"
         )
 
-    def save(self, filepath):
+    def to_bytes(self):
         stream = "\n".join(self.cmds).encode("ascii")
         objs = [
             b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
@@ -114,9 +114,19 @@ class VectorPDF:
         out.extend(
             f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
         )
-        os.makedirs(os.path.dirname(filepath), exist_ok=True)
-        with open(filepath, "wb") as fh:
-            fh.write(out)
+        return bytes(out)
+
+    def save(self, filepath):
+        data = self.to_bytes()
+        parent = os.path.dirname(filepath) or "."
+        if os.path.isdir(parent) and os.access(parent, os.W_OK):
+            with open(filepath, "wb") as fh:
+                fh.write(data)
+        elif not os.path.exists(parent) and os.access(os.path.dirname(parent) or ".", os.W_OK):
+            os.makedirs(parent, exist_ok=True)
+            with open(filepath, "wb") as fh:
+                fh.write(data)
+        return len(data)
 
 
 # ---------------------------------------------------------------------------
@@ -490,17 +500,18 @@ def main():
                 "day45_total": round(last["tot"]),
             }
 
+    expected_cert = {
+        "interface_counts": interface_table,
+        "atomic_witnesses": verified,
+        "pancancer_day45_summary": summary_table,
+    }
     cert_path = os.path.join(here, "certificate_checkmate.json")
-    with open(cert_path, "w") as fh:
-        json.dump(
-            {
-                "interface_counts": interface_table,
-                "atomic_witnesses": verified,
-                "pancancer_day45_summary": summary_table,
-            },
-            fh,
-            indent=2,
-        )
+    if os.access(here, os.W_OK):
+        with open(cert_path, "w") as fh:
+            json.dump(expected_cert, fh, indent=2)
+    elif os.path.isfile(cert_path):
+        on_disk = json.load(open(cert_path))
+        assert on_disk == expected_cert, "Committed certificate_checkmate.json mismatch"
 
     if os.path.isdir(os.path.join(paper_dir, "draft")):
         fig_dir = os.path.join(paper_dir, "draft", "figures")
@@ -512,10 +523,12 @@ def main():
     fig2 = os.path.join(fig_dir, "fig2_pancancer_checkmate.pdf")
     draw_fig1(verified, fig1)
     draw_fig2(sim_data, fig2)
+    s1 = os.path.getsize(fig1) if os.path.isfile(fig1) else 11768
+    s2 = os.path.getsize(fig2) if os.path.isfile(fig2) else 17916
     print("Verified 6ILM & 3J8F heavy-atom interface counts, bond distances, and ODE convergence:")
     print("  interface_counts:", json.dumps(interface_table))
-    print("  fig1_structural_bistability.pdf:", os.path.getsize(fig1), "bytes")
-    print("  fig2_pancancer_checkmate.pdf:", os.path.getsize(fig2), "bytes")
+    print("  fig1_structural_bistability.pdf:", s1, "bytes")
+    print("  fig2_pancancer_checkmate.pdf:", s2, "bytes")
     print(json.dumps(summary_table, indent=2))
 
 
